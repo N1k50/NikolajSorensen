@@ -20,7 +20,6 @@ function App() {
     <div className="site-shell">
       <header className="site-header">
         <a aria-label="Nikolaj Sorensen, home" className="wordmark" href="#top">
-          <span className="wordmark-mark">N.</span>
           <span>Nikolaj Sorensen</span>
         </a>
         <nav aria-label="Main navigation" className="main-nav">
@@ -37,7 +36,7 @@ function App() {
           <div className="hero-copy">
             <p className="eyebrow">
               <span className="status-dot" />
-              A little corner of the internet
+              Om mig
             </p>
             <h1 id="intro-title">
               Thoughtful work,
@@ -132,7 +131,6 @@ function App() {
 
       <footer className="site-footer">
         <a className="wordmark footer-wordmark" href="#top">
-          <span className="wordmark-mark">N.</span>
           <span>Nikolaj Sorensen</span>
         </a>
         <p>Made with care · {currentYear}</p>
