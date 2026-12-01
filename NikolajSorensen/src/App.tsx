@@ -1,121 +1,146 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
 import './App.css'
 
-function App() {
-  const [count, setCount] = useState(0)
+const currentYear = new Date().getFullYear()
 
+function ArrowIcon() {
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <svg
+      aria-hidden="true"
+      className="arrow-icon"
+      fill="none"
+      viewBox="0 0 20 20"
+    >
+      <path d="M4.5 15.5 15 5m0 0H6m9 0v9" />
+    </svg>
+  )
+}
 
-      <div className="ticks"></div>
+function App() {
+  return (
+    <div className="site-shell">
+      <header className="site-header">
+        <a aria-label="Nikolaj Sorensen, home" className="wordmark" href="#top">
+          <span className="wordmark-mark">N.</span>
+          <span>Nikolaj Sorensen</span>
+        </a>
+        <nav aria-label="Main navigation" className="main-nav">
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a className="nav-contact" href="#contact">
+            Get in touch <ArrowIcon />
+          </a>
+        </nav>
+      </header>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
+      <main id="top">
+        <section aria-labelledby="intro-title" className="hero">
+          <div className="hero-copy">
+            <p className="eyebrow">
+              <span className="status-dot" />
+              A little corner of the internet
+            </p>
+            <h1 id="intro-title">
+              Thoughtful work,
+              <br />
+              <span>made with care.</span>
+            </h1>
+            <p className="hero-description">
+              I’m Nikolaj, a developer interested in making the web feel a
+              little more useful, clear, and human.
+            </p>
+            <div className="hero-actions">
+              <a className="button button-primary" href="#projects">
+                Explore my work <ArrowIcon />
               </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
+              <a className="text-link" href="#about">
+                A bit about me
               </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+            </div>
+          </div>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+          <div aria-hidden="true" className="hero-art">
+            <div className="art-orbit art-orbit-one" />
+            <div className="art-orbit art-orbit-two" />
+            <div className="art-sun" />
+            <div className="art-label art-label-top">PERSONAL PORTFOLIO</div>
+            <div className="art-monogram">N<span>.</span></div>
+            <div className="art-label art-label-bottom">
+              <span>IDEAS INTO INTERFACES</span>
+              <span>01 — 26</span>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="about-title" className="content-section about-section" id="about">
+          <div className="section-heading">
+            <p className="section-number">01 / ABOUT</p>
+            <h2 id="about-title">Curious by nature. Thoughtful by design.</h2>
+          </div>
+          <div className="about-copy">
+            <p>
+              I enjoy turning ideas into simple, useful digital experiences.
+              This is where I share the projects I make, things I learn, and
+              details that inspire me along the way.
+            </p>
+            <a
+              className="text-link"
+              href="https://github.com/N1k50"
+              rel="noreferrer"
+              target="_blank"
+            >
+              Find me on GitHub <ArrowIcon />
+            </a>
+          </div>
+        </section>
+
+        <section aria-labelledby="projects-title" className="content-section projects-section" id="projects">
+          <div className="section-heading">
+            <p className="section-number">02 / SELECTED WORK</p>
+            <h2 id="projects-title">A few things I’ve made.</h2>
+          </div>
+          <div className="project-placeholder">
+            <span className="project-index">01</span>
+            <div>
+              <p className="project-kicker">YOUR NEXT FEATURED PROJECT</p>
+              <h3>Make this space yours.</h3>
+              <p className="project-description">
+                Add a project you’re proud of, what you contributed, and a link
+                where people can explore it.
+              </p>
+            </div>
+            <span aria-hidden="true" className="placeholder-mark">+</span>
+          </div>
+        </section>
+
+        <section aria-labelledby="contact-title" className="contact-section" id="contact">
+          <p className="section-number">03 / CONTACT</p>
+          <div className="contact-content">
+            <h2 id="contact-title">Have something in mind?</h2>
+            <p>I’d be happy to hear from you. Find me on GitHub and say hello.</p>
+            <a
+              className="button button-light"
+              href="https://github.com/N1k50"
+              rel="noreferrer"
+              target="_blank"
+            >
+              Visit my GitHub <ArrowIcon />
+            </a>
+          </div>
+          <span aria-hidden="true" className="contact-spark">✳</span>
+        </section>
+      </main>
+
+      <footer className="site-footer">
+        <a className="wordmark footer-wordmark" href="#top">
+          <span className="wordmark-mark">N.</span>
+          <span>Nikolaj Sorensen</span>
+        </a>
+        <p>Made with care · {currentYear}</p>
+        <a className="back-to-top" href="#top">
+          Back to top ↑
+        </a>
+      </footer>
+    </div>
   )
 }
 
